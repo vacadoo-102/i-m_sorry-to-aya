@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I’m Sorry 💖</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  position: relative;
+  background: linear-gradient(135deg, #ffc4e1, #fdd0ff); /* خلفية وردية هادئة */
+}
+
+/* الصورة الأولى صغيرة في أسفل منتصف الشاشة */
+#bgImage1 {
+  position:absolute;
+  bottom:5%;
+  left:50%;
+  transform: translateX(-50%);
+  width:150px; /* حجم صغير */
+  height:auto;
+  z-index:1;
+}
+
+/* الصورة الثانية Full screen بعد الانفجار */
+#bgImage2 {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:100; /* أعلى كل شيء */
+  opacity:0;   /* مخفية أولاً */
+  transition: opacity 1.5s ease-in-out;
+}
+
+#sorryText {
+  position: absolute;
+  top: 20%;
+  width:100%;
+  text-align:center;
+  font-size: 48px;
+  color: white;
+  letter-spacing: 10px;
+  text-shadow: 0 0 10px #000;
+  z-index:2;
+  opacity:0;
+  transition: opacity 0.6s ease-in-out;
+}
+
+#heart {
+  position: absolute;
+  top: 50%;
+  left:50%;
+  transform: translate(-50%, -50%);
+  width:120px;
+  height:120px;
+  transition: width 0.4s, height 0.4s;
+  z-index:2;
+}
+
+#finalText {
+  position: absolute;
+  bottom: 5%;
+  width:100%;
+  text-align:center;
+  font-size: 32px;
+  color: white;
+  text-shadow: 0 0 15px #000;
+  opacity:0;
+  transition: opacity 1.5s ease-in-out;
+  z-index:101; /* فوق الصورة الثانية */
+}
+
+@keyframes explodeHeart {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity:1; }
+  25% { transform: translate(-50%, -50%) scale(1.5) rotate(-10deg); opacity:1; }
+  50% { transform: translate(-50%, -50%) scale(2) rotate(10deg); opacity:0.7; }
+  75% { transform: translate(-50%, -50%) scale(1.8) rotate(-5deg); opacity:0.5; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(45deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- استبدال الصورة الأولى بالإيموجي -->
+<div id="emoji" style="
+    position:absolute;
+    bottom:5%;
+    left:50%;
+    transform: translateX(-50%);
+    font-size: 100px;
+    z-index:1;
+">😻</div>
+
+
+<!-- الصورة الثانية Full screen باستخدام رابط مباشر -->
+<img src="https://i.redd.it/shxkb3odor221.jpg" id="bgImage2" alt="second cat">
+
+<div id="sorryText">I’m Sorry</div>
+
+<svg id="heart" viewBox="0 0 32 29.6">
+  <defs>
+    <linearGradient id="gradHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb6c1"/>
+      <stop offset="100%" stop-color="#ff69b4"/>
+    </linearGradient>
+  </defs>
+  <path d="M23.6,0c-2.9,0-5.4,1.6-6.6,4C15.8,1.6,13.3,0,10.4,0C4.7,0,0,4.7,0,10.4c0,5.4,4.4,10.7,11.1,16.1l1.4,1.1
+    l1.4-1.1C27.6,21.1,32,15.8,32,10.4C32,4.7,27.3,0,23.6,0z" fill="url(#gradHeart)"/>
+</svg>
+
+<div id="finalText">hadchi li 9adit 3lih makanch lwa9t bazaf 😂♥️</div>
+
+<script>
+const text = document.getElementById("sorryText");
+const heart = document.getElementById("heart");
+const finalText = document.getElementById("finalText");
+const bgImage2 = document.getElementById("bgImage2");
+const bgImage1 = document.getElementById("bgImage1");
+
+let letters = text.textContent.split("");
+text.textContent = "";
+text.style.opacity = "1";
+
+let heartSize = 120;
+
+function animateLetters() {
+  letters.forEach((letter,i)=>{
+    setTimeout(()=>{
+      const span = document.createElement("span");
+      span.textContent = letter;
+      text.appendChild(span);
+
+      heartSize += 15;
+      heart.style.width = heartSize + "px";
+      heart.style.height = heartSize + "px";
+
+      if(i === letters.length-1){
+        setTimeout(explodeHeart, 1000);
+      }
+    }, i*500);
+  });
+}
+
+function explodeHeart(){
+  heart.style.animation="explodeHeart 0.8s forwards";
+
+  setTimeout(()=>{
+    bgImage2.style.opacity="1";       // الصورة الثانية تظهر Fade-in
+    finalText.style.opacity="1";       // النص يظهر Fade-in
+    bgImage1.style.display="none";     // تخفي الصورة الأولى الصغيرة
+  },800);
+
+  // اغلاق الصفحة بعد 5 ثواني
+  setTimeout(()=>{
+    document.body.innerHTML = "";
+    document.body.style.background = "#fff";
+  },5800);
+}
+
+window.onload = animateLetters;
+</script>
+
+</body>
+</html>
